@@ -1,36 +1,43 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Cultre Boat — Design & Social Redesign
 
-## Getting Started
+A refined, responsive Next.js (App Router + TypeScript + Tailwind CSS) redesign of the **Design** and **Social** pages for **Cultre Boat** ([cultreboat.com](https://cultreboat.com/)).
 
-First, run the development server:
+## Implemented Pages
+
+- **`/design`** (also redirected from `/`): Editorial Design portfolio featuring Cultre Boat's *Decoding Branding* framework (*Brand Identity Design*, *Tone Of Voice*, *Campaign Art Direction*), discipline filters, an asymmetric 12-column editorial grid with zero-CLS aspect containers, shimmer loading states, and a keyboard/touch-accessible fullscreen lightbox.
+- **`/social`**: Filterable Social client directory across `All`, `Fashion`, `Accessories`, `Lifestyle`, `Beauty`, `Food`, `Decor/Home`, and `Creators`, displaying 36 verified Cultre Boat clients with instant category filtering, subtle transition animations, and click-to-open multi-slide client galleries.
+
+## Shared Experience
+
+- Responsive sticky navigation (`Navbar` + `MobileMenu`) featuring Cultre Boat's signature maritime symbols (Anchor, Bubbles, Lighthouse), active page indicators for `Design` and `Social`, and clearly marked external links for `PR`, `About`, and `Contact` pointing to `cultreboat.com`.
+- Shared `ImageLightbox` supporting previous/next arrows, bottom thumbnail strip, `ArrowLeft` / `ArrowRight` / `Escape` keyboard controls, mobile touch swipe, loading skeletons, and error fallback states.
+
+## Tech Stack
+
+- **Next.js 16** (App Router)
+- **React 19** & **TypeScript**
+- **Tailwind CSS v4**
+- **Lucide React** (`lucide-react`)
+
+## Local Development
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Quality Checks
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npx tsc --noEmit
+npm run lint
+npm run build
+```
 
-## Learn More
+## Deploying to Vercel
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+1. Push this repository to GitHub, GitLab, or Bitbucket.
+2. Import the repository in [Vercel](https://vercel.com/new) (Framework Preset: **Next.js**).
+3. Keep the default build command (`npm run build`) and output directory (`.next`), then click **Deploy**.
