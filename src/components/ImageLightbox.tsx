@@ -48,8 +48,12 @@ function LightboxDialog({
   }, [total]);
 
   useEffect(() => {
-    const previousOverflow = document.body.style.overflow;
+    const previouslyFocused = document.activeElement as HTMLElement | null;
+    const prevBodyOverflow = document.body.style.overflow;
+    const prevHtmlOverflow = document.documentElement.style.overflow;
+
     document.body.style.overflow = "hidden";
+    document.documentElement.style.overflow = "hidden";
     closeButtonRef.current?.focus();
 
     const handleKeyDown = (event: KeyboardEvent) => {
@@ -64,8 +68,10 @@ function LightboxDialog({
 
     window.addEventListener("keydown", handleKeyDown);
     return () => {
-      document.body.style.overflow = previousOverflow;
+      document.body.style.overflow = prevBodyOverflow;
+      document.documentElement.style.overflow = prevHtmlOverflow;
       window.removeEventListener("keydown", handleKeyDown);
+      previouslyFocused?.focus?.();
     };
   }, [onClose, goPrev, goNext]);
 
@@ -97,16 +103,16 @@ function LightboxDialog({
       role="dialog"
       aria-modal="true"
       aria-label={headerTitle ?? activeSlide.title}
-      className="fixed inset-0 z-50 flex flex-col bg-[#0d1926]/96 text-[#f5f2eb] backdrop-blur-md"
+      className="fixed inset-0 z-50 flex flex-col overscroll-contain bg-[#0d1926]/96 text-[#f5f2eb] backdrop-blur-md"
       onClick={onClose}
     >
       {/* Top Bar */}
       <div
-        className="flex shrink-0 items-center justify-between border-b border-[#f5f2eb]/10 px-4 py-3.5 sm:px-8"
+        className="flex shrink-0 items-center justify-between gap-4 border-b border-[#f5f2eb]/10 px-4 py-3.5 sm:px-8"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="min-w-0">
-          <p className="text-[11px] tracking-[0.24em] text-[#d4b896] uppercase">
+          <p className="truncate text-[11px] tracking-[0.24em] text-[#d4b896] uppercase">
             {headerTitle ?? activeSlide.eyebrow ?? "Editorial Preview"}
           </p>
           <h2 className="truncate font-serif text-lg font-normal tracking-wide text-[#f5f2eb] sm:text-2xl">
@@ -114,7 +120,7 @@ function LightboxDialog({
           </h2>
         </div>
 
-        <div className="flex items-center gap-4">
+        <div className="flex shrink-0 items-center gap-4">
           <span className="hidden text-xs tracking-[0.22em] text-[#f5f2eb]/60 sm:inline">
             {currentIndex + 1} / {total}
           </span>
@@ -132,7 +138,7 @@ function LightboxDialog({
 
       {/* Main Stage */}
       <div
-        className="relative flex flex-1 items-center justify-center overflow-hidden px-3 py-4 sm:px-14 sm:py-6"
+        className="relative flex flex-1 touch-pan-y items-center justify-center overflow-hidden px-3 py-4 sm:px-14 sm:py-6"
         onClick={(e) => e.stopPropagation()}
         onTouchStart={handleTouchStart}
         onTouchEnd={handleTouchEnd}
@@ -149,29 +155,30 @@ function LightboxDialog({
         )}
 
         <div className="relative flex h-full w-full max-w-5xl items-center justify-center">
-          {/* Loading state */}
+          {/* Shimmer behind image only while loading */}
           {!isLoaded && !hasError && (
-            <div className="skeleton-shimmer absolute inset-4 rounded-none border border-[#f5f2eb]/10" />
+            <div
+              className="skeleton-shimmer pointer-events-none absolute inset-4 z-0"
+              aria-hidden="true"
+            />
           )}
 
           {hasError ? (
-            <div className="flex flex-col items-center justify-center gap-3 border border-[#f5f2eb]/15 bg-[#15273a] px-8 py-12 text-center">
-              <ImageOff className="h-8 w-8 text-[#f5f2eb]/45" />
+            <div className="relative z-[1] flex flex-col items-center justify-center gap-3 border border-[#f5f2eb]/15 bg-[#15273a] px-8 py-12 text-center">
+              <ImageOff className="h-8 w-8 text-[#f5f2eb]/45" aria-hidden="true" />
               <p className="text-sm tracking-wide text-[#f5f2eb]/75">
                 Unable to load this visual frame.
               </p>
             </div>
           ) : (
-            <div className="relative h-full w-full max-h-[68vh] sm:max-h-[72vh]">
+            <div className="relative z-[1] h-full max-h-[68vh] w-full sm:max-h-[72vh]">
               <Image
                 key={activeSlide.id}
                 src={activeSlide.src}
                 alt={activeSlide.alt}
                 fill
                 sizes="(max-width: 768px) 95vw, 80vw"
-                className={`object-contain transition-opacity duration-300 ${
-                  isLoaded ? "opacity-100" : "opacity-0"
-                }`}
+                className="object-contain"
                 onLoad={() =>
                   setLoadedMap((prev) => ({ ...prev, [activeSlide.id]: true }))
                 }
