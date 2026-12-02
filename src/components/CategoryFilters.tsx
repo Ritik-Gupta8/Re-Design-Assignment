@@ -19,7 +19,7 @@ export function CategoryFilters({
 }: CategoryFiltersProps) {
   return (
     <div
-      role="tablist"
+      role="group"
       aria-label="Filter clients by category"
       className="flex flex-wrap items-center gap-2 sm:gap-2.5"
     >
@@ -31,8 +31,7 @@ export function CategoryFilters({
           <button
             key={category}
             type="button"
-            role="tab"
-            aria-selected={isActive}
+            aria-pressed={isActive}
             onClick={() => onSelectCategory(category)}
             className={`inline-flex min-h-[42px] items-center gap-2 rounded-full border px-4 py-2 text-[11px] tracking-[0.2em] uppercase transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#d4b896] sm:px-5 ${
               isActive
