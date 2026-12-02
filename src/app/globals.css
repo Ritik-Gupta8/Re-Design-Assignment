@@ -1,26 +1,91 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --navy-deep: #15273a;
+  --navy-primary: #1c334a;
+  --navy-elevated: #233e58;
+  --ivory: #f5f2eb;
+  --ivory-muted: rgba(245, 242, 235, 0.72);
+  --ivory-subtle: rgba(245, 242, 235, 0.45);
+  --border-hairline: rgba(245, 242, 235, 0.14);
+  --border-strong: rgba(245, 242, 235, 0.34);
+  --sand-accent: #d4b896;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-background: var(--navy-primary);
+  --color-foreground: var(--ivory);
+  --font-serif: var(--font-cormorant);
+  --font-sans: var(--font-jakarta);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
+  background-color: var(--navy-deep);
+  color: var(--ivory);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--navy-primary);
+  color: var(--ivory);
+  font-family: var(--font-jakarta), system-ui, -apple-system, sans-serif;
+  overflow-x: hidden;
+}
+
+/* Subtle selection styling matching editorial navy & sand palette */
+::selection {
+  background-color: rgba(212, 184, 150, 0.28);
+  color: #ffffff;
+}
+
+/* Shimmer skeleton for image loading states */
+@keyframes editorialShimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.skeleton-shimmer {
+  background: linear-gradient(
+    90deg,
+    rgba(245, 242, 235, 0.04) 25%,
+    rgba(245, 242, 235, 0.11) 50%,
+    rgba(245, 242, 235, 0.04) 75%
+  );
+  background-size: 200% 100%;
+  animation: editorialShimmer 1.6s ease-in-out infinite;
+}
+
+@keyframes editorialFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.editorial-fade-in {
+  animation: editorialFadeIn 280ms ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skeleton-shimmer,
+  .editorial-fade-in {
+    animation: none;
+  }
+}
+
+/* Hide scrollbars cleanly where horizontal pill scrolling is used */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }
