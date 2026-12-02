@@ -68,7 +68,6 @@ export function SocialDirectory() {
       {/* Editorial Client Directory */}
       <div
         key={activeCategory}
-        role="tabpanel"
         aria-label={`${activeCategory} clients`}
         className="editorial-fade-in"
       >
